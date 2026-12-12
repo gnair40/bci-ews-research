@@ -44,6 +44,16 @@ These four are the critical path. Everything else can arrive later.
 |---|---|---|---|
 | 9 | Any monitor, tablet, or old laptop screen, **1280×720 or better, with manual brightness** | $0–40 | **Use something you already own if you possibly can.** This is the item most likely to already be in a cupboard. |
 
+**You also need a cable from the Pi to the screen. Added 12 December 2026,
+because this list left it out and it was found missing on the first day of the
+build.** The Raspberry Pi 4's screen sockets are **micro-HDMI**, not full-size.
+For a screen with an ordinary HDMI input, search for **micro-HDMI to HDMI
+cable** (about $5 to $10), or use a micro-HDMI to HDMI adapter with an HDMI
+cable you already have. Plug it into the micro-HDMI socket nearest the USB-C
+power socket, labelled HDMI0. It is not numbered as a fifteenth item, because
+the paper and other documents cite a list of fourteen; record it in the
+logbook as an addition.
+
 **What disqualifies a screen:** automatic brightness you cannot turn off,
 ambient-light sensing you cannot turn off, or a power-saving dimmer you cannot
 disable. Any of those is larger than the signal being measured and will change

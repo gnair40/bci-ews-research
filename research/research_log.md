@@ -8303,3 +8303,42 @@ documented clone. It did not ask which branch, so it passed for a month.
 Merging `claude/consolidated-2026-11-10` into `main` would remove the trap for
 anyone who opens the repository on GitHub. That is a pull request to `main`,
 which has not been opened.
+
+---
+
+## 12 December 2026 (evening) — first day of the build
+
+### Done today, as reported by the researcher in conversation
+
+- The microSD card was written with Raspberry Pi Imager: Raspberry Pi OS
+  (64-bit), hostname `bci-rig`, SSH on, secure home wifi, hidden SSID off,
+  Raspberry Pi Connect left off.
+- The Pi booted and was reached over SSH. The software in build step 2.3 was
+  installed.
+- The project was cloned onto the Pi and switched to
+  `claude/consolidated-2026-11-10`. `physical/code/monitor.py --selftest`
+  printed PASS.
+- The camera was attached. `rpicam-hello --list-cameras` listed the imx708,
+  the Camera Module 3 sensor.
+- `physical/code/stimulus.py --benchmark 300` printed PASS, so the Pi can
+  draw the pattern at 50 frames per second and no design change is needed.
+- Screen blanking was turned off with `sudo raspi-config`.
+
+### Problems met, and what they were
+
+- **Two cables came with the camera.** One was an orange ribbon with one narrow,
+  trapezoid end, which is made for the Raspberry Pi 5 and does not fit the Pi 4.
+  The other, already attached to the camera, had equal-width ends and was the
+  right one.
+- **"Can't open file" for the speed test.** After logging in again, the
+  terminal was in the home folder, not the project folder. `cd
+  ~/bci-ews-research` fixed it.
+- **A part missing from the parts list.** The Pi 4 needs a micro-HDMI to HDMI
+  cable to reach the screen, and `physical/docs/11_SHOPPING_LIST.md` did not
+  list one. It has not been bought. A note has been added to the list. The
+  enclosure cannot be finished until it arrives.
+
+### Not yet done
+
+No part of the enclosure has been built and nothing has been wired. No
+photographs of the apparatus have been confirmed. No measurement exists.
