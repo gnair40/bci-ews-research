@@ -172,11 +172,18 @@ built against the system, and the `pip` version usually does not work.
 ```bash
 git clone https://github.com/gnair40/bci-ews-research.git
 cd bci-ews-research
-git checkout claude/isef-research-pipeline-9zt4uq
+git checkout claude/consolidated-2026-11-10
 python3 physical/code/monitor.py --selftest
 ```
 
-**Why the `git checkout` line is there.** `main` works, but as of 24 September 2026 it does not yet carry the **frozen** preregistration — that work is on a branch awaiting merge, and data must not be recorded against an unfrozen preregistration. Delete the line once it is merged. See `physical/docs/12_RUNBOOK.md` step 0.1.
+**Why the `git checkout` line is there.** Two other branches on GitHub look like this project and are not the current one. `main`, which GitHub shows by default, still has the **draft** preregistration, and data must not be recorded against a draft. `claude/isef-research-pipeline-9zt4uq` has the frozen preregistration but an **old wiring table for the stepper motor** (GPIO 6, 13, 19 and 26) that does not match the pins the code drives. `claude/consolidated-2026-11-10` has both right. Until it is merged into `main`, read these documents on GitHub with that branch selected, and delete the line once it is merged. See `physical/docs/12_RUNBOOK.md` step 0.1.
+
+Check the copy on the Pi is the right one before you wire anything:
+
+```bash
+git branch --show-current          # must say claude/consolidated-2026-11-10
+grep -n "^PINS" rig/motor.py      # must say PINS = [17, 27, 22, 23]
+```
 
 The self-test should pass here too. If it passes on your laptop and fails on the
 Pi, something in 2.3 did not install.

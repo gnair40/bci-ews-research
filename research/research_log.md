@@ -8265,3 +8265,41 @@ answer, it did not: it said both that the monitor had not produced a usable
 failure point and that the project knows each onset because it planted it. The
 second item under "Mistakes" should therefore not be counted as one. The entry
 is left as written, because this log is not edited after the fact.
+
+---
+
+## 12 December 2026 — the build guide was sending the Pi to a branch with the wrong motor pins
+
+### How it was found
+
+The researcher started building the apparatus today. Preparing to help, I
+compared the branches. The build guide (`physical/docs/04_BUILD.md` step 2.4),
+the runbook (`12_RUNBOOK.md`, twice), and two older manuals
+(`research/BUILD_MANUAL.md`, `research/REPLICATION_GUIDE.md`) all told the
+reader to run `git checkout claude/isef-research-pipeline-9zt4uq` after
+cloning. That branch has the frozen preregistration, but its build guide still
+wires the stepper motor to GPIO 6, 13, 19 and 26, while `rig/motor.py` drives
+GPIO 17, 27, 22 and 23. The pinout was fixed on 10 November on
+`claude/consolidated-2026-11-10`, and the checkout lines were not updated when
+that branch became the canonical one. That was my omission. `main`, which
+GitHub shows by default, has the same wrong table and a draft preregistration.
+
+### Why the check did not catch it
+
+`scripts/69_command_check.py` only asked that some `git checkout` follow each
+documented clone. It did not ask which branch, so it passed for a month.
+
+### What changed
+
+- All five checkout lines now name `claude/consolidated-2026-11-10`, and the
+  explanations say why the other two branches are wrong.
+- `04_BUILD.md` and the runbook now tell the reader to confirm the branch and
+  `PINS = [17, 27, 22, 23]` before wiring anything.
+- The command check now requires the branch by name. With the old line
+  restored it fails; with the fix it passes.
+
+### Still the researcher's decision
+
+Merging `claude/consolidated-2026-11-10` into `main` would remove the trap for
+anyone who opens the repository on GitHub. That is a pull request to `main`,
+which has not been opened.

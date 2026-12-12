@@ -247,6 +247,11 @@ def check(cmd: str) -> tuple[bool, str]:
         sys.argv = argv
 
 
+# The branch every documented clone must switch to until it is merged into
+# `main`. See research/CONSOLIDATION_2026-11-10.md.
+CANONICAL_BRANCH = "claude/consolidated-2026-11-10"
+
+
 def check_clone_lands_on_the_work() -> list[str]:
     """Does the reader's first command leave them with a FROZEN preregistration?
 
@@ -270,6 +275,12 @@ def check_clone_lands_on_the_work() -> list[str]:
     first time, the looking was skipped.
     """
     print("\nTHE FIRST COMMAND — does `git clone` land on the frozen prereg?")
+    # Added 12 December 2026. The first version of this check only asked that
+    # SOME `git checkout` followed each clone. The line it protected kept naming
+    # a branch that had been superseded on 10 November, whose build guide wired
+    # the stepper motor to the wrong pins, and the check passed for a month.
+    # It now asks for the branch by name.
+    branch = CANONICAL_BRANCH
     problems: list[str] = []
     rx = re.compile(r"git clone \S*bci-ews-research[^\n]*\n((?:[^\n]*\n){0,4})")
     for doc in sorted({d for d in DOCS} | {"physical/docs/12_RUNBOOK.md"}):
@@ -278,16 +289,16 @@ def check_clone_lands_on_the_work() -> list[str]:
             continue
         text = p.read_text()
         for m in rx.finditer(text):
-            if "git checkout" not in m.group(1):
+            if f"git checkout {branch}" not in m.group(1):
                 problems.append(f"{doc}: a documented `git clone` is not "
-                                f"followed by `git checkout`")
+                                f"followed by `git checkout {branch}`")
                 print(f"   FAIL  {doc}")
                 print("         `git clone` here leaves the reader on `main`,")
                 print("         which does not yet carry the FROZEN")
                 print("         preregistration. Data must not be recorded")
                 print("         against a draft.")
     if not problems:
-        print("   ok    every documented clone is followed by a checkout")
+        print(f"   ok    every documented clone is followed by `git checkout {branch}`")
         print("         (delete this check once the work is merged to `main`)")
     return problems
 

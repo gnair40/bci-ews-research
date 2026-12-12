@@ -20,7 +20,7 @@ Where a step needs more explanation than fits here, it names the document.
   ```bash
   git clone https://github.com/gnair40/bci-ews-research.git
   cd bci-ews-research
-  git checkout claude/isef-research-pipeline-9zt4uq     # see the warning below
+  git checkout claude/consolidated-2026-11-10     # see the warning below
   pip install -r requirements.txt
   ```
 
@@ -37,11 +37,22 @@ Where a step needs more explanation than fits here, it names the document.
   > would put you at step 6 being told to make a decision that has already
   > been made.
   >
+  > There is a second trap. The branch this line named until 12 December
+  > 2026, `claude/isef-research-pipeline-9zt4uq`, does carry the frozen preregistration, but its
+  > build guide wires the stepper motor to GPIO 6, 13, 19 and 26, which is not
+  > what `rig/motor.py` drives. The pinout was fixed on 10 November on
+  > `claude/consolidated-2026-11-10`, and only there. That is the branch to use.
+  >
   > Check you are somewhere sensible:
   > ```bash
-  > git log --oneline -3                                    # September 2026
-  > head -5 physical/docs/09_PREREGISTRATION.md             # must say FROZEN
+  > git branch --show-current                   # must say claude/consolidated-2026-11-10
+  > head -5 physical/docs/09_PREREGISTRATION.md  # must say FROZEN
+  > grep -n "^PINS" rig/motor.py                # must say PINS = [17, 27, 22, 23]
   > ```
+  >
+  > On GitHub in a browser, the same applies: GitHub opens `main` by default.
+  > Pick `claude/consolidated-2026-11-10` from the branch menu at the top left before reading
+  > any of these documents.
   >
   > **Once the branch is merged into `main`, delete the `git checkout` line
   > and this note** — and delete the matching check in
@@ -137,7 +148,7 @@ Full detail: `04_BUILD.md` Part 2.
   ```bash
   git clone https://github.com/gnair40/bci-ews-research.git
   cd bci-ews-research
-  git checkout claude/isef-research-pipeline-9zt4uq
+  git checkout claude/consolidated-2026-11-10
   python3 physical/code/monitor.py --selftest
   ```
   **The checkout line matters here too** — see the warning at step 0.1.

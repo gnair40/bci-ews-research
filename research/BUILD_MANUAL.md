@@ -398,10 +398,10 @@ stimulus, the other two do the maths.
 cd ~
 git clone https://github.com/gnair40/bci-ews-research.git
 cd bci-ews-research
-git checkout claude/isef-research-pipeline-9zt4uq
+git checkout claude/consolidated-2026-11-10
 ```
 
-**Why the `git checkout` line is there.** `main` works, but as of 24 September 2026 it does not yet carry the **frozen** preregistration — that work is on a branch awaiting merge, and data must not be recorded against an unfrozen preregistration. Delete the line once it is merged. See `physical/docs/12_RUNBOOK.md` step 0.1.
+**Why the `git checkout` line is there.** `main`, which GitHub shows by default, still has the **draft** preregistration, and data must not be recorded against a draft. The branch this line named until 12 December 2026, `claude/isef-research-pipeline-9zt4uq`, has an old wiring table for the stepper motor that does not match the code. `claude/consolidated-2026-11-10` has both right. Delete the line once it is merged into `main`. See `physical/docs/12_RUNBOOK.md` step 0.1.
 
 ## 4.2 Attach the camera
 
