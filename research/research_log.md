@@ -8403,3 +8403,35 @@ now covers the gap.
   said whether she will build it this way. If she does, gate G-a tests whether
   it is dark enough, and it should be recorded as a build choice the frozen
   plan does not specify.
+
+### Later the same day: the pattern now fills the screen with black
+
+With the TV connected, the researcher saw the grid of squares drawn in an
+ordinary window, with the Pi's desktop around it. Two problems followed. The
+desktop's light would leak into the sealed box, and its taskbar clock changes
+every minute, a changing light of the size the apparatus measures. And the
+window's position was chosen by the desktop, while the fixed camera needs the
+grid in the same place every session.
+
+I offered two fixes: cut the box opening to the size of the grid, or change the
+program. **She chose the program change, because the box was already built.**
+
+`physical/code/stimulus.py` now takes the whole screen, paints it black, draws
+the grid centred at the same size, and hides the mouse pointer. It prints the
+screen size and the grid's position so they can be logged. `--windowed` keeps
+the old behaviour.
+
+Checked here with a virtual display: the grid's pixels in full-screen mode are
+identical to the windowed version, everything outside the grid is black, and
+the speed test still passes. A first comparison reported the pixels as
+different. The cause was my test, not the program: the first run created the
+channel file and the second loaded it, which shifts the random draws that
+follow. With the same channel file for both, the pixels matched. That test run
+also created `physical/data/preferred_directions.npy` in this copy of the
+repository; I deleted it, since the real one must be created on the Pi.
+
+**Not yet checked on the real Pi.** Whether full-screen drawing still holds
+50 frames per second is measured by gate G-b (`bench.py frames`); the speed
+test measures only the drawing arithmetic. The frozen preregistration says
+nothing about the window, so this is an apparatus detail, but it is a change
+made after the freeze and is recorded here for that reason.

@@ -260,6 +260,27 @@ possible. On the screen itself:
 255. Any automatic adjustment is larger than the signal and will change during a
 recording without telling you.
 
+**The pattern fills the screen with black, and the grid sits in the centre.**
+Since 24 December 2026 `stimulus.py` takes over the whole screen, paints
+everything outside the 960 × 640 pixel grid black, centres the grid and hides
+the mouse pointer. Before that it drew the grid in an ordinary window, with the
+desktop and its changing taskbar clock showing around it and the window placed
+wherever the desktop chose. The squares themselves did not change: a test
+compared the pixels drawn both ways and found them identical. The program
+prints the screen size and where it drew the grid; write both in your logbook,
+and check they are the same every session. `--windowed` brings back the old
+behaviour, for testing only.
+
+To see the grid for aiming the camera, with the squares made easy to see:
+
+```bash
+export DISPLAY=:0
+python3 physical/code/stimulus.py --frames 1500 --depth 0.3 --out /tmp/aim_test.csv
+```
+
+`--depth 0.3` is for aiming only. A real session's change in brightness is far
+too small to see.
+
 ### 3.3 Mount the camera
 
 At the opposite end, on its tripod or bracket, pointing at the screen. It must

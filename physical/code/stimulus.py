@@ -183,6 +183,9 @@ def main() -> int:
                     help="a JSON file from draw_onset.py")
     ap.add_argument("--seed", type=int, default=20260920)
     ap.add_argument("--out", default="physical/data/stim_log.csv")
+    ap.add_argument("--windowed", action="store_true",
+                    help="draw the grid in a plain window instead of the default: "
+                         "full screen, black everywhere outside the grid, grid centred")
     ap.add_argument("--benchmark", type=int, default=0, metavar="N",
                     help="run N frames of the real arithmetic with NO display "
                          "and report the frame rate this machine can sustain. "
@@ -216,7 +219,33 @@ def main() -> int:
 
     pygame.init()
     W, H = a.cols * a.patch, a.rows * a.patch
-    screen = pygame.display.set_mode((W, H))
+    # Full screen by default, added 24 December 2026. In a plain window the rest
+    # of the screen shows the desktop, whose light leaks into the sealed box,
+    # and whose taskbar clock changes every minute: a changing light source of
+    # the size this apparatus measures. The window's position on screen was
+    # also left to the desktop, and a fixed camera needs the grid in the same
+    # place every session. So the program takes the whole screen, paints it
+    # black, and draws the grid, at exactly the same size as before, centred.
+    # The squares, their size and the pattern are unchanged.
+    if a.windowed:
+        screen = pygame.display.set_mode((W, H))
+        grid_xy = (0, 0)
+    else:
+        screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
+        SW, SH = screen.get_size()
+        if SW < W or SH < H:
+            pygame.quit()
+            raise SystemExit(f"The screen is {SW} x {SH} pixels, smaller than the "
+                             f"{W} x {H} grid. Nothing was recorded.")
+        grid_xy = ((SW - W) // 2, (SH - H) // 2)
+        print(f"full screen {SW} x {SH}; grid {W} x {H} drawn at "
+              f"x={grid_xy[0]}, y={grid_xy[1]}")
+    pygame.mouse.set_visible(False)
+    screen.fill((0, 0, 0))
+    pygame.display.flip()
+    grid_surface = pygame.Surface((W, H), depth=screen.get_bitsize()) \
+        if not a.windowed else screen
+    grid_rect = pygame.Rect(grid_xy, (W, H))
     clock = pygame.time.Clock()
 
     # A fixed dither mask, drawn once. Fixed rather than re-drawn each frame so
@@ -300,8 +329,12 @@ def main() -> int:
             buf_blocks[..., 0] = px
             buf_blocks[..., 1] = px
             buf_blocks[..., 2] = px
-            pygame.surfarray.blit_array(screen, frame_buf)
-            pygame.display.flip()
+            pygame.surfarray.blit_array(grid_surface, frame_buf)
+            if a.windowed:
+                pygame.display.flip()
+            else:
+                screen.blit(grid_surface, grid_xy)
+                pygame.display.update(grid_rect)     # only the grid changes
 
             w.writerow([f, time.time(), heading, trial, int(active)])
             for e in pygame.event.get():
