@@ -167,7 +167,7 @@ measurement.
 | 2 | Camera | Raspberry Pi Camera Module 3 with supplied ribbon cable | 25 to 35 | The Pi 4 connector is the older wider type. A separately bought Pi 5 cable will not fit |
 | 3 | Storage | microSD, 32 to 64 GB, class A2 or U3 | 8 to 12 | Slower cards drop frames during recording |
 | 4 | Power supply | Official Raspberry Pi USB-C, 5 V 3 A | 8 to 12 | Phone chargers sag under load and the Pi throttles silently, changing the recording rate mid-session |
-| 5 | Display | Any monitor or tablet, 1280 x 720 or better, manual brightness | 0 to 40 | Automatic brightness, ambient-light adjustment and power-saving dimmers all cancel the degradation being measured |
+| 5 | Display | A monitor or small TV with an HDMI input (a tablet has no video input), 1280 x 720 or better, manual brightness | 0 to 40 | Automatic brightness, ambient-light adjustment and power-saving dimmers all cancel the degradation being measured |
 | 6 | Enclosure | Cardboard box, at least 40 x 30 x 30 cm | 0 to 8 | Houses the display and camera at fixed separation in darkness |
 | 7 | Internal lining | Matte black paper or matte black paint | 6 to 12 | Gloss reflects, which couples channels that the analysis treats as independent |
 | 8 | Camera mount | Small tripod or rigid bracket | 8 to 15 | Must not move. A shift of one millimetre redefines every channel |

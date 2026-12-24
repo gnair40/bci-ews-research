@@ -36,7 +36,7 @@ required, no chemicals, no heating element, and no part that gets hot.
 5. **Raspberry Pi Camera Module 3**, with the ribbon cable it ships with. *Why
    the supplied cable:* the Pi 4's connector is the older wider type, and a
    cable bought separately may be the narrower Pi-5 kind and will not fit.
-6. **Display** — any monitor, tablet or old laptop screen, at least 1280 × 720,
+6. **Display** — a computer monitor or small TV with an HDMI input (not a tablet or laptop, which have no video input), at least 1280 × 720,
    with **manual brightness control**. *Why manual matters:* automatic
    brightness, ambient-light adjustment and power-saving dimmers all silently
    cancel the degradation you are trying to measure.

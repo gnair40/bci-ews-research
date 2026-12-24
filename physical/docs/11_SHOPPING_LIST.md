@@ -42,7 +42,7 @@ These four are the critical path. Everything else can arrive later.
 
 | # | Search for | ~Cost | Notes |
 |---|---|---|---|
-| 9 | Any monitor, tablet, or old laptop screen, **1280×720 or better, with manual brightness** | $0–40 | **Use something you already own if you possibly can.** This is the item most likely to already be in a cupboard. |
+| 9 | A computer monitor (or small TV) **with an HDMI input**, **1280×720 or better, with manual brightness** | $0–40 | **Use something you already own if you possibly can.** Corrected 12 December 2026: this line used to say a tablet or old laptop screen would do, but those have no video input, so the Pi cannot drive them. This is the item most likely to already be in a cupboard. |
 
 **You also need a cable from the Pi to the screen. Added 12 December 2026,
 because this list left it out and it was found missing on the first day of the

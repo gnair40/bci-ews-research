@@ -8342,3 +8342,9 @@ which has not been opened.
 
 No part of the enclosure has been built and nothing has been wired. No
 photographs of the apparatus have been confirmed. No measurement exists.
+
+**Added later on 12 December 2026: a second parts-list error.** The parts list,
+the materials document and the executive summary said the display could be a
+tablet or an old laptop screen. Neither has a video input, so the Raspberry Pi
+cannot show anything on them. All three now say a computer monitor or small TV
+with an HDMI input. Found while the researcher was choosing a screen.
