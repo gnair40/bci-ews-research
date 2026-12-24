@@ -302,7 +302,7 @@ the microSD slot and the power socket are used in this build.
    - Check: a command prompt appears. If the hostname does not resolve, find the numeric
      address in the router's device list and use that instead.
 3. **Install the libraries.** Run `sudo apt update`, then
-   `sudo apt install -y python3-picamera2 python3-pygame python3-numpy python3-scipy python3-pandas git`.
+   `sudo apt install -y python3-picamera2 python3-pygame python3-numpy python3-scipy python3-pandas git`, then `sudo apt install -y python3-libgpiod` and `pip3 install --break-system-packages adafruit-circuitpython-dht` for the temperature sensor (added 24 December 2026; see `docs/04_BUILD.md` 2.3).
    - `picamera2` drives the camera, `pygame` draws the stimulus, `numpy`, `scipy` and
      `pandas` perform the arithmetic, and `git` retrieves the project.
    - These are installed through the system package manager rather than `pip` because on

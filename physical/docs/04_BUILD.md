@@ -157,12 +157,34 @@ device list and use that instead, e.g. `ssh yourusername@192.168.1.42`.
 ```bash
 sudo apt update
 sudo apt install -y python3-picamera2 python3-pygame python3-numpy python3-scipy python3-pandas git
+sudo apt install -y python3-libgpiod
+pip3 install --break-system-packages adafruit-circuitpython-dht
 ```
 
 - `picamera2` drives the camera.
 - `pygame` draws the moving pattern on the screen.
 - `numpy`, `scipy`, `pandas` do the arithmetic.
 - `git` fetches this project.
+- `libgpiod` and `adafruit-circuitpython-dht` read the temperature sensor.
+  `--break-system-packages` is needed because that library is not in Raspberry
+  Pi OS's own catalogue; on a Pi used only for this project it is harmless.
+
+**Type the long `apt install` line as one line.** If it wraps and you press
+Enter halfway, the second half runs as a command and you see "command not
+found". Installing in shorter pieces works just as well.
+
+**Then check the motor and sensor libraries load:**
+
+```bash
+python3 -c "import RPi.GPIO; print('motor library OK')"
+python3 -c "import board, adafruit_dht; print('sensor library OK')"
+```
+
+*Why this check matters:* until 24 December 2026 this step did not install the
+sensor library, and `rig/logtemp.py` does not report a missing library. It
+prints a lone comma, so every recording would have been missing its
+temperature without any error. Both checks passed on the real Pi on 24
+December 2026 after the two install lines above.
 
 *Why `apt` and not `pip` for these:* on Raspberry Pi OS the camera library is
 built against the system, and the `pip` version usually does not work.

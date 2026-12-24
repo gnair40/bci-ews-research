@@ -143,7 +143,12 @@ Full detail: `04_BUILD.md` Part 2.
   ```bash
   sudo apt update
   sudo apt install -y python3-picamera2 python3-pygame python3-numpy python3-scipy python3-pandas git
+  sudo apt install -y python3-libgpiod
+  pip3 install --break-system-packages adafruit-circuitpython-dht
+  python3 -c "import board, adafruit_dht; print('sensor library OK')"
   ```
+  The last line must print `sensor library OK`. Without that library the
+  temperature log is silently empty. See `04_BUILD.md` 2.3.
 - [ ] **2.4** Get the project onto the Pi and check it.
   ```bash
   git clone https://github.com/gnair40/bci-ews-research.git

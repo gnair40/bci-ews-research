@@ -8348,3 +8348,58 @@ the materials document and the executive summary said the display could be a
 tablet or an old laptop screen. Neither has a video input, so the Raspberry Pi
 cannot show anything on them. All three now say a computer monitor or small TV
 with an HDMI input. Found while the researcher was choosing a screen.
+
+---
+
+## 24 December 2026 — second build session: a screen, a reinstall, and a missing library
+
+### Done, as reported by the researcher in conversation
+
+- **A screen was found and connected.** A Samsung LED TV monitor with an HDMI
+  input, about 20.5 inches across the lit area (whether that is width or
+  diagonal was not yet confirmed). It is connected to the Pi's micro-HDMI port.
+- **The SD card was rewritten.** The Pi's username and password had both been
+  forgotten; the username was recovered, the password could not be. The card
+  was rewritten with Raspberry Pi Imager, and every step of the first session
+  was repeated: software installed, project cloned and switched to
+  `claude/consolidated-2026-11-10`, self-test PASS, camera listed as imx708.
+- **Both hardware libraries load:** `RPi.GPIO` for the motor and
+  `adafruit_dht` for the temperature sensor.
+
+### A gap found in the build guide
+
+The install step never installed the temperature sensor's library. Worse,
+`rig/logtemp.py` does not report the missing library: its reading function
+catches the import error and returns nothing, and the program prints a lone
+comma. Every session would have recorded no temperature, with no error
+anywhere. The temperature is one of the controlled variables the paper
+reports.
+
+The researcher installed `python3-libgpiod` and
+`adafruit-circuitpython-dht` (with `--break-system-packages`), and the import
+check passed on the real Pi. Those two lines and the check are now in
+`04_BUILD.md` 2.3, the runbook and the executive summary.
+
+**Not changed:** `rig/logtemp.py` still prints a comma instead of an error
+when the library is missing. Making it fail loudly is a small code change, and
+it is worth making, but it was not asked for and the check in the build guide
+now covers the gap.
+
+### Other things that went wrong, for the record
+
+- A long install command was split across two lines and the second half ran
+  as a command ("command not found"). Installing in shorter pieces worked.
+- `git pull` was typed into the Mac's terminal instead of the Pi's, which
+  produced a macOS message about developer tools.
+- Two documents were found wrong about the screen on 12 December (a tablet or
+  laptop cannot be used) and corrected then.
+
+### Proposed, not yet decided
+
+- **A light-tight tunnel taped to the front of the TV,** with the TV's back
+  left in open air, instead of a box that encloses the whole TV. This is my
+  suggestion, for the TV's ventilation during overnight recording and because
+  the TV is larger than the 40 × 30 × 30 cm minimum. The researcher has not
+  said whether she will build it this way. If she does, gate G-a tests whether
+  it is dark enough, and it should be recorded as a build choice the frozen
+  plan does not specify.
