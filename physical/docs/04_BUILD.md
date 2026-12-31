@@ -352,8 +352,14 @@ calling `rig/logtemp.py`, and skips it silently if no sensor is attached.
 | DHT22 breakout | GPIO (BCM) | Physical pin |
 |---|---|---|
 | DATA / OUT | GPIO 4 | pin 7 |
-| GND | — | pin 9 |
+| GND | — | pin 6 |
 | VCC | — | 3.3 V, pin 1 |
+
+> **Changed 31 December 2026.** This table used to recommend pin 9 for the
+> sensor's ground, but the stepper driver's ground is also on pin 9, and one
+> pin takes one jumper wire. Every ground pin on the header is connected to the
+> others, so pin 6 is equivalent. The wiring drawing `physical/figures/wiring-dht22.png`
+> still shows pin 9; use pin 6.
 
 **GPIO 4 is the only one of these three the repository fixes**:
 `rig/logtemp.py` defaults to `--pin 4` and says so in its own help text

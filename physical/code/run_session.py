@@ -99,6 +99,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
+sys.path.insert(0, str(HERE))
+import lock_settings as LS  # noqa: E402
 DATA = HERE.parent / "data"
 RAW = DATA / "raw"
 ONSETS = DATA / "onsets"
@@ -146,16 +148,17 @@ def main() -> int:
                          "Note the onset afterwards with note_onset.py")
     ap.add_argument("--frames", type=int, default=15000)
     ap.add_argument("--fps", type=int, default=50)
-    ap.add_argument("--depth", type=float, default=0.00211,
-                    help="modulation depth; set by P-1 and then left alone")
+    ap.add_argument("--depth", type=float, default=None,
+                    help="modulation depth. Calibration sessions only; every "
+                         "other session reads it from physical/data/settings/")
     ap.add_argument("--base", type=float, default=0.5)
-    ap.add_argument("--cols", type=int, default=24)
-    ap.add_argument("--rows", type=int, default=16)
-    ap.add_argument("--patch", type=int, default=40)
+    ap.add_argument("--cols", type=int, default=None)
+    ap.add_argument("--rows", type=int, default=None)
+    ap.add_argument("--patch", type=int, default=None)
     ap.add_argument("--width", type=int, default=48)
     ap.add_argument("--height", type=int, default=32)
-    ap.add_argument("--exposure", type=int, default=8000)
-    ap.add_argument("--gain", type=float, default=2.0)
+    ap.add_argument("--exposure", type=int, default=None)
+    ap.add_argument("--gain", type=float, default=None)
     ap.add_argument("--config", default="A",
                     help="which apparatus configuration this session used "
                          "(experiment P-7). 'A' is the calibrated baseline; "
@@ -165,6 +168,36 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true",
                     help="print the two commands and stop, without recording")
     a = ap.parse_args()
+
+    # The settings calibration fixed. Added 31 December 2026: before this, an
+    # experiment session used whatever --depth it was given, and run_campaign.py
+    # gave none, so every campaign would have run at the built-in starting
+    # depth rather than the calibrated one. Calibration sessions use what they
+    # are told, or the built-in starting values; every other session uses the
+    # locked file and refuses anything that disagrees with it.
+    if a.calibration and not a.undesigned:
+        for k, v in LS.BUILTIN.items():
+            if getattr(a, k) is None:
+                setattr(a, k, v)
+    else:
+        locked = LS.load(a.config)
+        if locked is None:
+            print(f"REFUSING: no locked settings for configuration {a.config}.")
+            print("Finish calibration first, then lock its result:")
+            print(f"    python3 physical/code/lock_settings.py --config {a.config} "
+                  "--depth <final depth> --session 0 --block <passing block>")
+            return 1
+        for k, v in locked["settings"].items():
+            given = getattr(a, k)
+            if given is not None and given != v:
+                print(f"REFUSING: --{k} {given} disagrees with the locked value {v} "
+                      f"for configuration {a.config}.")
+                print("Every experiment session uses the calibrated settings. Leave "
+                      f"--{k} off.")
+                return 1
+            setattr(a, k, v)
+        print(f"configuration {a.config}, locked settings: "
+              + ", ".join(f"{k}={getattr(a, k)}" for k in LS.KEYS))
 
     plan_file = ONSETS / f"s{a.session}_b{a.block}.json"
     plan = None

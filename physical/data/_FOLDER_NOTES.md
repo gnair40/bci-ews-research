@@ -7,6 +7,7 @@ physical/data/
   processed/       per-window arrays, table_meta.json  partly committed
   results/         the reports and their JSON          COMMITTED
   preferred_directions.npy   which channel is which    COMMITTED
+  settings/        locked calibrated settings, per configuration    COMMITTED
   lag.json         the camera-behind-screen delay      COMMITTED
   dryrun/          fake recordings for testing         NEVER committed
 ```

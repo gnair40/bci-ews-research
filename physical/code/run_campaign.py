@@ -194,8 +194,12 @@ def cmd_record(a) -> int:
     failures = 0
     for i, (block, p) in enumerate(todo, 1):
         print(f"\n--- {i}/{len(todo)}: session {a.session} block {block} ---")
+        # The calibrated settings are not passed here: run_session.py reads
+        # them from physical/data/settings/<config>.json and refuses to record
+        # without them. Only the configuration label is passed.
         cmd = [sys.executable, str(HERE / "run_session.py"),
-               "--session", str(a.session), "--block", str(block)]
+               "--session", str(a.session), "--block", str(block),
+               "--config", a.config]
         rc = subprocess.run(cmd).returncode
         if rc:
             failures += 1
@@ -242,6 +246,8 @@ def main() -> int:
     r = sub.add_parser("record", help="record everything not yet recorded")
     r.add_argument("--session", type=int, required=True)
     r.add_argument("--limit", type=int, default=0, help="stop after this many")
+    r.add_argument("--config", default="A", choices=["A", "B", "C", "D"],
+                   help="apparatus configuration (P-7); its locked settings are used")
     r.add_argument("--pause", type=float, default=5.0,
                    help="seconds between blocks, to let the camera cool")
     r.add_argument("--software-only", action="store_true",

@@ -8493,3 +8493,53 @@ None of the acceptance gates (G-a to G-e) has been run. No recording exists.
 The temperature sensor and the motor are not yet wired. The decision about the
 draft recovery experiment, P-8, is still open, and must be made before
 recording begins if it is to count as preregistered.
+
+### Later on 31 December: a complete step-by-step, and three problems found writing it
+
+The researcher asked for the whole physical experiment as one step-by-step
+procedure, from setup to analysis. It is now
+`physical/docs/15_STEP_BY_STEP.md`. Checking every command in it against the
+code turned up three problems.
+
+**1. The overnight campaigns would have ignored calibration.** This is the
+serious one. `run_campaign.py`, which records P-2, P-3 and P-7, started each
+session with only its session and block numbers. Every other setting fell back
+to `run_session.py`'s built-in starting values, so whatever depth calibration
+found, every campaign would have been recorded at the starting depth of
+0.00211, and nothing in any output would have said so. The P-7 configurations
+would also have been recorded with baseline settings and labelled as the
+baseline.
+
+Fixed. A new program, `physical/code/lock_settings.py`, writes the calibrated
+settings to `physical/data/settings/<config>.json` once calibration passes,
+and refuses to overwrite them without a stated reason. `run_session.py` now
+reads that file for every experiment session, refuses to record if it is
+missing, and refuses a setting typed by hand that disagrees with it.
+Calibration sessions are unchanged. `run_campaign.py` now passes the
+configuration label. Tested in a scratch copy: a calibration session still
+uses the starting values; an experiment session with nothing locked is
+refused; after locking it uses the locked depth; a conflicting `--depth` is
+refused; a second lock is refused.
+
+**2. Two wires were assigned to the same pin.** The build guide put the
+stepper driver's ground and the temperature sensor's ground both on pin 9.
+One pin takes one jumper wire. The sensor's pins were only a recommendation,
+so its ground now goes to pin 6, which is connected to pin 9 inside the Pi.
+The drawing `physical/figures/wiring-dht22.png` still shows pin 9; the build
+guide says so.
+
+**3. Two of the three P-7 configurations do not fit a fixed camera.**
+Configuration C (24-pixel squares) and D (a 12 by 8 grid) both draw a smaller
+grid on the screen than the camera is aimed at, so the camera would see mostly
+black unless it were moved, and moving it changes the apparatus a second way
+at the same time. D would also stop with an error, because the channel file
+holds 384 directions and D needs 96. **Not fixed.** P-7 is in the frozen plan,
+and what to do about it is the researcher's decision. Configuration B works as
+designed.
+
+Also changed: the command check (`scripts/69_command_check.py`) treated a
+trailing `&`, which runs a command in the background, as an argument and
+rejected the new aiming command. It now ignores it.
+
+Still open: the camera's focus (proposed, not decided), the recovery
+experiment P-8, and the two P-7 configurations.

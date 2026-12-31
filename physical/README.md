@@ -36,6 +36,14 @@ its design.
 
 ---
 
+## If you are at the bench now
+
+**[`docs/15_STEP_BY_STEP.md`](docs/15_STEP_BY_STEP.md)**, written 31 December
+2026 for the apparatus as built: every step from logging in to the analysis,
+one command at a time, with who needs to be present for each part.
+
+---
+
 ## If you just want to know what to do next
 
 **[`docs/13_SCHEDULE.md`](docs/13_SCHEDULE.md)** is the plan: week by week

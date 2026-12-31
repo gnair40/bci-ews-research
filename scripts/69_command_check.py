@@ -321,6 +321,9 @@ def main() -> int:
             c = re.split(r"\s*(?:&&|\|\||;|\|)\s*", c.strip())[0]
             c = re.split(r"\s+#", c)[0]          # drop trailing shell comments
             c = c.rstrip("\\").strip()
+            # A trailing & runs the command in the background; it is shell
+            # syntax, not an argument to the script (added 31 December 2026).
+            c = re.sub(r"\s+&$", "", c)
             if c:
                 found.setdefault(c, []).append(doc)
 
