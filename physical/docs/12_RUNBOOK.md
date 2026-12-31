@@ -276,6 +276,7 @@ your mind afterwards, and paying it is much better than quietly editing.
   ```
 - [ ] **7.2** Start it in the evening.
   ```bash
+  # inside tmux, so it keeps running after you disconnect: see 06_DATA_COLLECTION.md, P-2
   python3 physical/code/run_campaign.py record --session 10
   ```
 - [ ] **7.3** **Every morning, before anything else:**

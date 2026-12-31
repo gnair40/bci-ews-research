@@ -8435,3 +8435,61 @@ repository; I deleted it, since the real one must be created on the Pi.
 test measures only the drawing arithmetic. The frozen preregistration says
 nothing about the window, so this is an apparatus detail, but it is a change
 made after the freeze and is recorded here for that reason.
+
+---
+
+## 31 December 2026 — the build so far, recorded at the researcher's request
+
+The researcher asked for everything done so far to be recorded here. The
+photographs will be added later. This entry covers what happened after the
+24 December entry, as she reported it in conversation; I did not see the
+apparatus.
+
+### The apparatus as reported
+
+- **The full-screen pattern works on the TV.** The program printed
+  `full screen 1920 x 1080; grid 960 x 640 drawn at x=480, y=220`. So the TV
+  is 1920 by 1080 pixels, and the grid is exactly half the screen's width,
+  centred.
+- **A box has been built** and set up with the TV and the Pi.
+- **The camera is about 25 cm from the screen.** I estimated that distance
+  from the camera's published viewing angle and the grid's likely size (about
+  26 by 17 cm if the TV's lit area is 20.5 inches wide). It has not yet been
+  checked with an aiming photograph, and the grid has not been measured with a
+  ruler.
+- **The Pi stays outside the box**, connected to the camera by its ribbon
+  through a slit, so that its red and green lights cannot shine inside the box
+  and it stays cool. Because the ribbon is short, the slit goes in the wall or
+  floor next to the camera rather than in the back wall.
+- **No photographs of the apparatus exist in the repository yet.**
+
+### Corrections to my own earlier advice during these sessions
+
+- **The camera distance.** I first gave about 42 cm, assuming the camera had
+  to see the whole TV. The grid is a fixed 960 by 640 pixel window, not the
+  whole screen, so the distance is about 25 cm. I corrected it once the
+  program reported the screen's resolution.
+- **The size of the box.** I gave a table of box sizes based on the screen's
+  width before realising the same thing. The box only needs to hold the
+  camera about 25 cm from the grid.
+
+### Found, not yet fixed
+
+- **The camera's focus is never set.** `physical/code/capture.py` fixes the
+  exposure, the gain and the colour balance, but not the focus. The Camera
+  Module 3 has an adjustable lens. The sources I found disagree on where the
+  lens sits by default, so it may not be sharp at 25 cm, and a soft image
+  mixes neighbouring squares. I have proposed locking it at 25 cm in the code
+  before the first real recording. The researcher has not yet decided.
+- **An unattended campaign stops if the SSH connection closes.** The
+  documents said to start the overnight campaign and leave it, but a command
+  started over SSH stops when the laptop sleeps or the wifi drops. Instructions
+  for running it inside `tmux` are now in `06_DATA_COLLECTION.md`, the runbook
+  and the bench card. Not yet tried on the Pi.
+
+### What has not been done
+
+None of the acceptance gates (G-a to G-e) has been run. No recording exists.
+The temperature sensor and the motor are not yet wired. The decision about the
+draft recovery experiment, P-8, is still open, and must be made before
+recording begins if it is to count as preregistered.

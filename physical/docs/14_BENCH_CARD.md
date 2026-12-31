@@ -37,6 +37,7 @@ Then, by eye:
 | Record one calibration session | `python3 physical/code/run_session.py --session 0 --block 1 --calibration` |
 | Draw a batch of sessions | `python3 physical/code/run_campaign.py plan --session 10 --healthy 101` |
 | Record everything not yet recorded | `python3 physical/code/run_campaign.py record --session 10` |
+| Keep a long recording running after you disconnect | `tmux new -s campaign`, run it, then Ctrl-b then d; later `tmux attach -t campaign` |
 | See what is left | `python3 physical/code/run_campaign.py status --session 10` |
 | Record one drawn session | `python3 physical/code/run_session.py --session 20 --block 7` |
 | Record a fault you cause by hand | `python3 physical/code/run_session.py --session 30 --block 1 --undesigned "what you did"` |

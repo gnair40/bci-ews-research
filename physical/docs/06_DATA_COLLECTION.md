@@ -132,6 +132,35 @@ One command draws all 101 and checksums every one.
 python3 physical/code/run_campaign.py record --session 10
 ```
 
+**Start it inside `tmux`, or it stops when you disconnect.** Added
+31 December 2026. A command started over SSH is stopped the moment the SSH
+connection closes: when the laptop sleeps, the wifi drops, or the Terminal
+window is closed. `tmux` keeps it running on the Pi on its own. Install it once:
+
+```bash
+sudo apt install -y tmux
+```
+
+Then, for every unattended campaign:
+
+```bash
+tmux new -s campaign                 # opens a session that survives disconnecting
+cd ~/bci-ews-research
+export DISPLAY=:0
+python3 physical/code/run_campaign.py record --session 10
+```
+
+Press **Ctrl-b**, let go, then press **d**. That leaves it running and returns
+you to the normal prompt. You can now close the laptop. To look at it again
+later, connect with `ssh` and type `tmux attach -t campaign`. When it has
+finished, type `exit` inside it to close the session.
+
+If you forget `tmux` and the connection drops, nothing is lost: run the same
+`record` command again inside `tmux` and it carries on from the first block
+not yet recorded. That is also how to recover from a power cut. This section
+was written without being tried on the project's Pi; note in the research log
+the first time it is used.
+
 Leave it. 101 sessions at five minutes each is about 8.4 hours, so start it in
 the evening. In the morning:
 
